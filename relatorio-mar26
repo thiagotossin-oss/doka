@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Performance Digital — Março 2026 | Dokabathworks</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* ── DOKA BRAND PALETTE ── */
+:root {
+  --doka-blue:    #1A4A9E;  /* primary */
+  --doka-dark:    #0D2B5C;  /* dark navy */
+  --doka-mid:     #2968C8;  /* accent blue */
+  --doka-light:   #EBF0FA;  /* bg light */
+  --doka-border:  #C8D8F0;  /* border */
+  --imm-teal:     #1A7A9A;  /* Immersi accent */
+  --imm-light:    #E6F4F8;  /* Immersi bg */
+  --sc-blue:      #0E5080;  /* SC */
+  --sc-light:     #E0EEF6;  /* SC bg */
+  --pos-green:    #1A7A44;
+  --pos-light:    #E6F4EC;
+  --neg-red:      #C0392B;
+  --neg-light:    #FCEAE8;
+  --warn-amber:   #C07000;
+  --warn-light:   #FEF3E0;
+  --text:         #1A1A2E;
+  --text-mid:     #3A4060;
+  --text-dim:     #7080A0;
+  --white:        #FFFFFF;
+  --off-white:    #F7F9FD;
+  --divider:      #E0E6F2;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: #E0E6F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ── SLIDE SYSTEM ── */
+.deck { position: relative; }
+.slide {
+  width: 1300px;
+  background: var(--white);
+  border-radius: 0;
+  display: none;
+  overflow: hidden;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.15);
+}
+.slide.active { display: block; }
+
+/* ── NAVIGATION ── */
+#nav {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 6px; align-items: center;
+  background: rgba(26,42,77,0.92); padding: 8px 16px; border-radius: 40px;
+  z-index: 1000;
+}
+#nav button {
+  background: none; border: none; color: rgba(255,255,255,0.5);
+  font-size: 12px; font-family: 'Montserrat',sans-serif; font-weight: 500;
+  cursor: pointer; padding: 3px 10px; border-radius: 20px; transition: all 0.15s;
+}
+#nav button:hover, #nav button.on { background: rgba(255,255,255,0.2); color: #fff; }
+#nav .arr {
+  background: rgba(255,255,255,0.15); border: none; color: white; cursor: pointer;
+  width: 28px; height: 28px; border-radius: 50%; font-size: 14px;
+  display: flex; align-items: center; justify-content: center; transition: 0.15s;
+}
+#nav .arr:hover { background: rgba(255,255,255,0.3); }
+#nav .ctr { color: rgba(255,255,255,0.4); font-size: 11px; min-width: 48px; text-align: center; font-family: monospace; }
+
+/* ── SLIDE HEADER ── */
+.slide-hdr {
+  display: flex; align-items: stretch;
+  border-bottom: 3px solid var(--doka-blue);
+  height: 62px;
+}
+.slide-hdr .accent-bar {
+  width: 6px; background: var(--doka-blue); flex-shrink: 0;
+}
+.slide-hdr .accent-bar.teal  { background: var(--imm-teal); }
+.slide-hdr .accent-bar.sc    { background: var(--sc-blue); }
+.slide-hdr .accent-bar.soc   { background: #5B3090; }
+.slide-hdr .hdr-inner {
+  flex: 1; display: flex; align-items: center; padding: 0 28px; gap: 16px;
+}
+.slide-hdr .brand-tag {
+  font-family: 'Montserrat',sans-serif; font-size: 10px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 12px;
+  border-radius: 3px; flex-shrink: 0;
+}
+.tag-doka  { background: var(--doka-blue);  color: #fff; }
+.tag-imm   { background: var(--imm-teal);   color: #fff; }
+.tag-sc    { background: var(--sc-blue);     color: #fff; }
+.tag-soc   { background: #5B3090;            color: #fff; }
+.tag-exec  { background: var(--doka-dark);   color: #fff; }
+.tag-both  { background: var(--text);        color: #fff; }
+.slide-hdr .hdr-title {
+  font-family: 'Montserrat',sans-serif; font-size: 17px; font-weight: 700;
+  color: var(--doka-dark); letter-spacing: -0.2px;
+}
+.slide-hdr .hdr-sub {
+  font-size: 12px; color: var(--text-dim); margin-top: 1px;
+}
+.slide-hdr .hdr-source {
+  margin-left: auto; font-size: 10px; color: var(--text-dim);
+  font-family: 'Lato',sans-serif; text-align: right; flex-shrink: 0; padding-right: 12px;
+}
+
+/* ── FOOTER ── */
+.slide-ftr {
+  height: 30px; background: var(--doka-dark);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px;
+}
+.slide-ftr span { font-size: 10px; color: rgba(255,255,255,0.45); font-family: 'Lato',sans-serif; }
+.slide-ftr .pg { color: rgba(255,255,255,0.6); font-weight: 700; }
+
+/* ── CONTENT ── */
+.content { padding: 20px 28px; }
+.content-sm { padding: 14px 28px; }
+
+/* ── SECTION TITLE ── */
+.sec-title {
+  font-family: 'Montserrat',sans-serif; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px;
+}
+.sec-title.blue   { color: var(--doka-blue); }
+.sec-title.teal   { color: var(--imm-teal); }
+.sec-title.sc     { color: var(--sc-blue); }
+.sec-title.green  { color: var(--pos-green); }
+.sec-title.red    { color: var(--neg-red); }
+.sec-title.amber  { color: var(--warn-amber); }
+
+/* ── KPI CARD ── */
+.kpi-row { display: flex; gap: 12px; }
+.kpi {
+  flex: 1; background: var(--off-white); border: 1px solid var(--divider);
+  border-radius: 8px; padding: 14px 16px; position: relative;
+  overflow: hidden;
+}
+.kpi::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  border-radius: 8px 8px 0 0;
+}
+.kpi.pos::after { background: var(--pos-green); }
+.kpi.neg::after { background: var(--neg-red); }
+.kpi.warn::after { background: var(--warn-amber); }
+.kpi.blue::after { background: var(--doka-blue); }
+.kpi.neu::after { background: var(--text-dim); }
+
+.kpi .lbl { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; margin-bottom: 4px; }
+.kpi .val { font-family: 'Montserrat',sans-serif; font-size: 30px; font-weight: 800; color: var(--text); line-height: 1; }
+.kpi .val.sm { font-size: 22px; }
+.kpi .val.xs { font-size: 18px; }
+.kpi .delta {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 20px;
+  margin-top: 5px;
+}
+.kpi .delta.pos { background: var(--pos-light); color: var(--pos-green); }
+.kpi .delta.neg { background: var(--neg-light); color: var(--neg-red); }
+.kpi .delta.warn{ background: var(--warn-light);color: var(--warn-amber); }
+.kpi .delta.neu { background: #F0F0F0; color: var(--text-dim); }
+.kpi .note { font-size: 10.5px; color: var(--text-dim); margin-top: 3px; }
+
+/* ── BAR CHART ── */
+.bar-chart { display: flex; flex-direction: column; gap: 7px; }
+.bar-row { display: flex; align-items: center; gap: 8px; }
+.bar-name { font-size: 11px; color: var(--text-mid); min-width: 180px; font-family: 'Lato',monospace; font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-track { flex: 1; height: 20px; background: var(--doka-light); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 6px; }
+.bar-users { font-size: 10.5px; font-weight: 700; color: #fff; }
+.bar-val { font-size: 11px; font-weight: 700; min-width: 90px; text-align: right; }
+.bar-var { font-size: 11px; font-weight: 700; min-width: 70px; text-align: right; font-family: monospace; }
+
+/* ── PILL ── */
+.pill {
+  display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 9px;
+  border-radius: 20px; letter-spacing: 0.3px;
+}
+.pill-pos  { background: var(--pos-light);  color: var(--pos-green); }
+.pill-neg  { background: var(--neg-light);  color: var(--neg-red); }
+.pill-warn { background: var(--warn-light); color: var(--warn-amber); }
+.pill-blue { background: var(--doka-light); color: var(--doka-blue); }
+.pill-teal { background: var(--imm-light);  color: var(--imm-teal); }
+
+/* ── INSIGHT CARD ── */
+.insight {
+  background: var(--off-white); border-left: 3px solid var(--doka-blue);
+  border-radius: 0 6px 6px 0; padding: 10px 14px;
+  display: flex; gap: 8px; align-items: flex-start;
+}
+.insight.pos  { border-color: var(--pos-green); }
+.insight.neg  { border-color: var(--neg-red); }
+.insight.warn { border-color: var(--warn-amber); }
+.insight.teal { border-color: var(--imm-teal); }
+.insight .ico { font-size: 16px; flex-shrink: 0; }
+.insight .txt { font-size: 12px; line-height: 1.55; color: var(--text-mid); }
+.insight .txt strong { color: var(--text); font-weight: 700; }
+
+/* ── GRID UTILS ── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.g4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; }
+.g5 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 10px; }
+.gap-8 { gap: 8px; }
+.gap-16 { gap: 16px; }
+
+.mt8  { margin-top: 8px; }
+.mt12 { margin-top: 12px; }
+.mt16 { margin-top: 16px; }
+.mt20 { margin-top: 20px; }
+
+/* ── STAT HIGHLIGHT ── */
+.stat-block {
+  text-align: center; padding: 14px 10px;
+  border: 1px solid var(--divider); border-radius: 8px;
+  background: var(--white);
+}
+.stat-block .big { font-family: 'Montserrat',sans-serif; font-size: 36px; font-weight: 900; line-height: 1; color: var(--doka-blue); }
+.stat-block .big.green { color: var(--pos-green); }
+.stat-block .big.red   { color: var(--neg-red); }
+.stat-block .big.amber { color: var(--warn-amber); }
+.stat-block .lbl { font-size: 11px; color: var(--text-dim); margin-top: 4px; line-height: 1.3; }
+.stat-block .sub { font-size: 12px; font-weight: 700; margin-top: 5px; }
+.stat-block .sub.pos   { color: var(--pos-green); }
+.stat-block .sub.neg   { color: var(--neg-red); }
+.stat-block .sub.amber { color: var(--warn-amber); }
+
+/* ── BOX ── */
+.box {
+  border-radius: 8px; padding: 14px 16px;
+  border: 1px solid var(--divider);
+}
+.box.blue  { background: var(--doka-light); border-color: var(--doka-border); }
+.box.teal  { background: var(--imm-light);  border-color: #A0D4E8; }
+.box.sc    { background: var(--sc-light);   border-color: #90C0D8; }
+.box.pos   { background: var(--pos-light);  border-color: #90CCA8; }
+.box.neg   { background: var(--neg-light);  border-color: #E8A8A0; }
+.box.warn  { background: var(--warn-light); border-color: #E8C890; }
+
+.box-title { font-family: 'Montserrat',sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+
+/* ── CHANNEL ROW ── */
+.ch-row {
+  display: flex; align-items: center; padding: 7px 10px;
+  border-bottom: 1px solid var(--divider); gap: 8px;
+}
+.ch-row:last-child { border-bottom: none; }
+.ch-name { font-size: 11.5px; font-family: monospace; color: var(--text-mid); flex: 1; min-width: 0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ch-usr  { font-family: 'Montserrat',sans-serif; font-size: 14px; font-weight: 700; color: var(--text); min-width: 60px; text-align: right; }
+.ch-pct  { font-size: 11px; color: var(--text-dim); min-width: 48px; text-align: center; }
+.ch-var  { font-size: 11.5px; font-weight: 700; min-width: 72px; text-align: right; font-family: monospace; }
+.ch-var.pos { color: var(--pos-green); }
+.ch-var.neg { color: var(--neg-red); }
+.ch-var.warn{ color: var(--warn-amber); }
+
+/* ── HERO COVER ── */
+.cover-header {
+  background: linear-gradient(135deg, var(--doka-dark) 0%, var(--doka-blue) 60%, #2060C8 100%);
+  padding: 36px 40px 28px;
+  position: relative; overflow: hidden;
+}
+.cover-header::after {
+  content: ''; position: absolute; bottom: -60px; right: -60px;
+  width: 280px; height: 280px; border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.cover-header::before {
+  content: ''; position: absolute; top: -40px; right: 120px;
+  width: 180px; height: 180px; border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+}
+
+/* ── PROGRESS BAR (horizontal) ── */
+.prog-bar {
+  width: 100%; height: 10px; background: var(--doka-light);
+  border-radius: 5px; overflow: hidden; margin-top: 6px;
+}
+.prog-fill { height: 100%; border-radius: 5px; }
+
+/* donut quick ── */
+.donut-wrap { display: flex; align-items: center; gap: 16px; }
+.donut-legend { display: flex; flex-direction: column; gap: 5px; }
+.legend-row { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-mid); }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* divider */
+.vdiv { width: 1px; background: var(--divider); align-self: stretch; flex-shrink: 0; }
+.hdiv { height: 1px; background: var(--divider); margin: 10px 0; }
+
+/* mini table */
+.mini-table { width: 100%; font-size: 11.5px; border-collapse: collapse; }
+.mini-table th {
+  background: var(--doka-blue); color: #fff;
+  font-family: 'Montserrat',sans-serif; font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  padding: 6px 10px; text-align: left;
+}
+.mini-table th.c { text-align: center; }
+.mini-table td {
+  padding: 5px 10px; border-bottom: 1px solid var(--divider);
+  color: var(--text-mid);
+}
+.mini-table tr:last-child td { border-bottom: none; }
+.mini-table tr:nth-child(even) td { background: var(--doka-light); }
+.mini-table td.c { text-align: center; }
+.mini-table td.mono { font-family: monospace; font-size: 11px; }
+.mini-table td.pos { color: var(--pos-green); font-weight: 700; font-family: monospace; font-size: 11px; }
+.mini-table td.neg { color: var(--neg-red);   font-weight: 700; font-family: monospace; font-size: 11px; }
+.mini-table td.warn{ color: var(--warn-amber);font-weight: 700; font-family: monospace; font-size: 11px; }
+
+/* warning banner */
+.warn-banner {
+  background: var(--warn-light); border: 1px solid #F0C860;
+  border-radius: 6px; padding: 8px 14px; font-size: 11.5px;
+  color: var(--warn-amber); font-weight: 600;
+}
+.err-banner {
+  background: var(--neg-light); border: 1px solid #F0B0A0;
+  border-radius: 6px; padding: 8px 14px; font-size: 11.5px;
+  color: var(--neg-red); font-weight: 600;
+}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 01 — CAPA EXECUTIVA
+══════════════════════════════════════════════════════ -->
+<div class="slide active" id="s1">
+  <!-- COVER HEADER -->
+  <div class="cover-header">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+      <div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.55);font-family:'Montserrat',sans-serif;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">Relatório de Performance Digital</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:48px;font-weight:900;color:#fff;line-height:0.95;letter-spacing:-1px;">MARÇO<br><span style="color:rgba(255,255,255,0.4);">2026</span></div>
+        <div style="margin-top:16px;display:flex;gap:8px;">
+          <span class="pill pill-pos" style="background:rgba(255,255,255,0.15);color:#fff;">Doka Bathworks</span>
+          <span class="pill" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);">Immersi</span>
+          <span class="pill" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);">GA4 + Search Console + Redes Sociais</span>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:11px;color:rgba(255,255,255,0.45);margin-bottom:4px;">Responsável</div>
+        <div style="font-size:14px;color:#fff;font-weight:600;">Thiago Patrick Tossin</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.45);margin-top:8px;">01/04/2026 · Versão 8.2</div>
+      </div>
+    </div>
+  </div>
+  <!-- 6 BIG KPIs -->
+  <div style="padding:20px 28px;">
+    <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-dim);margin-bottom:12px;">Números do Mês</div>
+    <div class="g3" style="gap:12px;">
+      <div class="stat-block" style="border-top:3px solid var(--doka-blue);">
+        <div class="big">23.307</div>
+        <div class="lbl">Usuários Doka</div>
+        <div class="sub pos">+49,3% MoM · +1,3% YoY</div>
+        <div style="margin-top:6px;font-size:10.5px;color:var(--text-dim);">Ex-Pinterest: <strong style="color:var(--pos-green);">+28,7% YoY</strong></div>
+      </div>
+      <div class="stat-block" style="border-top:3px solid #1A7A9A;">
+        <div class="big" style="color:var(--imm-teal);">2.084</div>
+        <div class="lbl">Usuários Immersi</div>
+        <div class="sub amber">-12,7% MoM (campanha 16/03)</div>
+        <div style="margin-top:6px;font-size:10.5px;color:var(--text-dim);">YoY real: <strong style="color:var(--pos-green);">+5,0%</strong> ex-Pinterest</div>
+      </div>
+      <div class="stat-block" style="border-top:3px solid var(--sc-blue);">
+        <div class="big" style="color:var(--sc-blue);">20.525</div>
+        <div class="lbl">Cliques Search Console (Doka)</div>
+        <div class="sub pos">+49,1% MoM · +44,0% YoY</div>
+        <div style="margin-top:6px;font-size:10.5px;color:var(--text-dim);">Homepage: posição <strong>33→3</strong> em 12 meses</div>
+      </div>
+    </div>
+    <div class="g4 mt12" style="gap:10px;">
+      <div class="stat-block">
+        <div class="big" style="font-size:28px;">10.318</div>
+        <div class="lbl">google/organic Doka</div>
+        <div class="sub pos">+27,8% MoM</div>
+        <div style="font-size:10px;color:var(--warn-amber);">-4,5% YoY user-attr.</div>
+      </div>
+      <div class="stat-block">
+        <div class="big" style="font-size:28px;">4.635</div>
+        <div class="lbl">google/cpc Doka</div>
+        <div class="sub pos">+117,8% MoM · +259% YoY</div>
+        <div style="font-size:10px;color:var(--text-dim);">Revestir + verba intensificada</div>
+      </div>
+      <div class="stat-block">
+        <div class="big" style="font-size:28px; color: var(--pos-green);">3,46</div>
+        <div class="lbl">Posição homepage SC</div>
+        <div class="sub pos">Era 33,52 em mar/25</div>
+        <div style="font-size:10px;color:var(--text-dim);">+30 posições em 12 meses</div>
+      </div>
+      <div class="stat-block">
+        <div class="big" style="font-size:28px;">9.167</div>
+        <div class="lbl">Interações Instagram Doka</div>
+        <div class="sub pos">Alcance: 145.459</div>
+        <div style="font-size:10px;color:var(--text-dim);">+256,8% MoM em alcance</div>
+      </div>
+    </div>
+    <div class="warn-banner mt12">⚠️ 12/03 — Instabilidade Google/GTM: GA4 subestimado nesse dia (~1–3% do total) · Campanha Entre Marés Immersi iniciada apenas em 16/03 · SC configurado somente para Doka</div>
+  </div>
+  <div class="slide-ftr"><span>Fonte: GA4 (8 CSVs · 2 blocos/arquivo) | GS_MOM + GS_YOY DOKA_MAR26.zip | Relatório Luísa.pdf | Relatório Luana.docx</span><span class="pg">1 / 13</span></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 02 — DOKA GA4 TOTAIS + CONTEXTO
+══════════════════════════════════════════════════════ -->
+<div class="slide" id="s2">
+  <div class="slide-hdr">
+    <div class="accent-bar"></div>
+    <div class="hdr-inner">
+      <span class="brand-tag tag-doka">Doka Bathworks</span>
+      <div><div class="hdr-title">GA4 — Totais & Contexto do Mês</div><div class="hdr-sub">Formulário GA4 · Março 2026 · Denominadores para todas as 4 tabelas OR e OM da Doka</div></div>
+      <div class="hdr-source">OR_MOM · OR_YOY · OM_MOM · OM_YOY<br>_DOKA_MAR26.csv (cabeçalho GA4)</div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="g3" style="gap:16px;margin-bottom:16px;">
+      <!-- Mar/26 -->
+      <div style="background:var(--doka-light);border:1px solid var(--doka-border);border-radius:8px;padding:18px;border-top:3px solid var(--doka-blue);">
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--doka-blue);margin-bottom:12px;">Março 2026 — Atual</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+          <span style="font-size:13px;color:var(--text-dim);">Total Usuários</span>
+          <span style="font-family:'Montserrat',sans-serif;font-size:28px;font-weight:900;color:var(--doka-dark);">23.307</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+          <span style="font-size:13px;color:var(--text-dim);">Novos Usuários</span>
+          <span style="font-family:'Montserrat',sans-serif;font-size:22px;font-weight:700;color:var(--doka-dark);">20.630</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <span style="font-size:13px;color:var(--text-dim);">% Novos</span>
+          <span style="font-family:'Montserrat',sans-serif;font-size:20px;font-weight:700;color:var(--pos-green);">88,5%</span>
+        </div>
+      </div>
+      <!-- Fev/26 -->
+      <div style="background:var(--off-white);border:1px solid var(--divider);border-radius:8px;padding:18px;">
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-dim);margin-bottom:12px;">Fevereiro 2026 — MoM ref.</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+          <span style="font-size:13px;color:var(--text-dim);">Total Usuários</span>
+          <span style="font-family:'Montserrat',sans-serif;font-size:24px;font-weight:700;color:var(--text-mid);">15.609</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+          <span style="font-size:13px;color:var(--text-dim);">Novos Usuários</span>
+          <span style="font-family:'Montserrat',sans-serif;font-size:20px;font-weight:600;color:var(--text-mid);">13.572</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <span style="font-size:13px;color:var(--text-dim);">% Novos</span>
+          <span style="font-family:'Montserrat',sans-serif;font-size:18px;font-weight:600;color:var(--text-mid);">86,9%</span>
+        </div>
+      </div>
+      <!-- Mar/25 -->
+      <div style="background:var(--off-white);border:1px solid var(--divider);border-radius:8px;padding:18px;">
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-dim);margin-bottom:12px;">Março 2025 — YoY ref.</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+          <span style="font-size:13px;color:var(--text-dim);">Total Usuários</span>
+          <span style="font-family:'Montserrat',sans-serif;font-size:24px;font-weight:700;color:var(--text-mid);">23.013</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+          <span style="font-size:13px;color:var(--text-dim);">Novos Usuários</span>
+          <span style="font-family:'Montserrat',sans-serif;font-size:20px;font-weight:600;color:var(--text-mid);">20.509</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <span style="font-size:13px;color:var(--text-dim);">% Novos</span>
+          <span style="font-family:'Montserrat',sans-serif;font-size:18px;font-weight:600;color:var(--text-mid);">89,1%</span>
+        </div>
+      </div>
+    </div>
+    <!-- Variations -->
+    <div class="g2" style="gap:12px;margin-bottom:14px;">
+      <div class="box pos">
+        <div class="box-title" style="color:var(--pos-green);">Variação MoM (Mar/26 vs Fev/26)</div>
+        <div style="display:flex;gap:28px;">
+          <div><div style="font-size:11px;color:var(--text-dim);">Total Usuários</div><div style="font-family:'Montserrat',sans-serif;font-size:26px;font-weight:900;color:var(--pos-green);">+49,3%</div><div style="font-size:11px;color:var(--text-dim);">+7.698 usuários</div></div>
+          <div><div style="font-size:11px;color:var(--text-dim);">Novos Usuários</div><div style="font-family:'Montserrat',sans-serif;font-size:26px;font-weight:900;color:var(--pos-green);">+52,0%</div><div style="font-size:11px;color:var(--text-dim);">+7.058 novos</div></div>
+          <div><div style="font-size:11px;color:var(--text-dim);">% Novos</div><div style="font-family:'Montserrat',sans-serif;font-size:26px;font-weight:900;color:var(--pos-green);">↑ 1,6pp</div><div style="font-size:11px;color:var(--text-dim);">86,9% → 88,5%</div></div>
+        </div>
+      </div>
+      <div class="box warn">
+        <div class="box-title" style="color:var(--warn-amber);">Variação YoY (Mar/26 vs Mar/25)</div>
+        <div style="display:flex;gap:28px;">
+          <div><div style="font-size:11px;color:var(--text-dim);">Total YoY aparente</div><div style="font-family:'Montserrat',sans-serif;font-size:26px;font-weight:900;color:var(--pos-green);">+1,3%</div><div style="font-size:11px;color:var(--text-dim);">+294 usuários</div></div>
+          <div><div style="font-size:11px;color:var(--text-dim);">YoY real ex-Pinterest</div><div style="font-family:'Montserrat',sans-serif;font-size:26px;font-weight:900;color:var(--pos-green);">+28,7%</div><div style="font-size:11px;color:var(--text-dim);">Pinterest: 4.902 em mar/25</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- Context -->
+    <div class="g3" style="gap:10px;">
+      <div class="insight"><span class="ico">📅</span><div class="txt"><strong>Expo Revestir 9–13/03:</strong> verba intensificada nas 2 primeiras semanas. Campanha Compact Luxury V+A a partir de 16/03.</div></div>
+      <div class="insight warn"><span class="ico">⚠️</span><div class="txt"><strong>Distorção 12/03:</strong> instabilidade Google/GTM → GA4 subestimado nesse dia. Volume potencialmente maior em ~1–3%.</div></div>
+      <div class="insight pos"><span class="ico">📊</span><div class="txt"><strong>% Novos 88,5%:</strong> a Revestir trouxe predominantemente usuários novos. Padrão esperado para evento de descoberta de marca.</div></div>
+    </div>
+  </div>
+  <div class="slide-ftr"><span>Fonte: Formulário GA4 preenchido por Thiago Patrick Tossin · 01/04/2026</span><span class="pg">2 / 13</span></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 03 — DOKA ORIGENS TOP 10 — MoM + YoY
+══════════════════════════════════════════════════════ -->
+<div class="slide" id="s3">
+  <div class="slide-hdr">
+    <div class="accent-bar"></div>
+    <div class="hdr-inner">
+      <span class="brand-tag tag-doka">Doka Bathworks</span>
+      <div><div class="hdr-title">Principais Origens — MoM & YoY</div><div class="hdr-sub">OR_MOM_DOKA_MAR26.csv (Mar/26 vs Fev/26) · OR_YOY_DOKA_MAR26.csv (Mar/26 vs Mar/25)</div></div>
+      <div class="hdr-source">Top 10 origens por usuários<br>Denom. Mar/26: 23.307</div>
+    </div>
+  </div>
+  <div class="content-sm">
+    <div class="g2" style="gap:20px;">
+      <!-- MOM -->
+      <div>
+        <div class="sec-title blue">MoM — Março/26 vs Fevereiro/26</div>
+        <div style="background:var(--white);border:1px solid var(--divider);border-radius:8px;overflow:hidden;">
+          <div style="background:var(--doka-blue);padding:6px 12px;display:grid;grid-template-columns:1fr 70px 56px 80px;gap:6px;">
+            <span style="font-size:10px;color:#fff;font-weight:700;font-family:'Montserrat',sans-serif;">ORIGEM</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.8);text-align:right;">USR MAR</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.8);text-align:center;">% TRÁF</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.8);text-align:right;">VAR. MoM</span>
+          </div>
+          <div id="mom-doka-list"></div>
+        </div>
+        <div style="margin-top:8px;padding:8px 12px;background:var(--warn-light);border-radius:6px;border:1px solid #E8C890;">
+          <span style="font-size:11px;color:var(--warn-amber);font-weight:700;">⚠️ Concentração top 3 = 84,8%</span>
+          <span style="font-size:11px;color:var(--text-mid);"> — google(64%) + direct(13%) + meta-Doka(7,8%). Acima do limiar de 70%.</span>
+        </div>
+      </div>
+      <!-- YOY -->
+      <div>
+        <div class="sec-title blue">YoY — Março/26 vs Março/25</div>
+        <div style="background:var(--white);border:1px solid var(--divider);border-radius:8px;overflow:hidden;">
+          <div style="background:var(--doka-blue);padding:6px 12px;display:grid;grid-template-columns:1fr 70px 56px 80px;gap:6px;">
+            <span style="font-size:10px;color:#fff;font-weight:700;font-family:'Montserrat',sans-serif;">ORIGEM</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.8);text-align:right;">USR MAR/26</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.8);text-align:center;">MAR/25</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.8);text-align:right;">VAR. YoY</span>
+          </div>
+          <div id="yoy-doka-list"></div>
+        </div>
+        <div style="margin-top:8px;padding:8px 12px;background:var(--pos-light);border-radius:6px;border:1px solid #90CCA8;">
+          <span style="font-size:11px;color:var(--pos-green);font-weight:700;">📊 YoY real ex-Pinterest: +28,7%</span>
+          <span style="font-size:11px;color:var(--text-mid);"> — pinterest gerou 4.902 usuários em mar/25 (21,3%). Canal descontinuado.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-ftr"><span>OR_MOM_DOKA_MAR26.csv (Bloco1: 20260301–20260331 | Bloco2: 20260201–20260228 | 114 origens) · OR_YOY: Bloco2: 20250301–20250331</span><span class="pg">3 / 13</span></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 04 — DOKA MIX DE MÍDIAS MoM + YoY
+══════════════════════════════════════════════════════ -->
+<div class="slide" id="s4">
+  <div class="slide-hdr">
+    <div class="accent-bar"></div>
+    <div class="hdr-inner">
+      <span class="brand-tag tag-doka">Doka Bathworks</span>
+      <div><div class="hdr-title">Mix de Origens/Mídias — MoM & YoY</div><div class="hdr-sub">OM_MOM_DOKA_MAR26.csv · OM_YOY_DOKA_MAR26.csv · Top 10 combinações origem/mídia</div></div>
+      <div class="hdr-source">Denom. Mar/26: 23.307 | Fev/26: 15.609<br>Mar/25: 23.013</div>
+    </div>
+  </div>
+  <div class="content-sm">
+    <div class="g2" style="gap:20px;">
+      <!-- MOM OM -->
+      <div>
+        <div class="sec-title blue">Origem/Mídia — MoM (top 10)</div>
+        <div style="background:var(--white);border:1px solid var(--divider);border-radius:8px;overflow:hidden;margin-bottom:10px;">
+          <div style="background:var(--doka-blue);padding:6px 12px;display:grid;grid-template-columns:1fr 70px 56px 80px;gap:6px;">
+            <span style="font-size:10px;color:#fff;font-weight:700;font-family:'Montserrat',sans-serif;">ORIGEM / MÍDIA</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.8);text-align:right;">USR</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.8);text-align:center;">% TRÁF</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.8);text-align:right;">VAR.</span>
+          </div>
+          <div id="om-mom-doka-list"></div>
+        </div>
+        <div style="padding:10px 14px;background:var(--pos-light);border-radius:6px;border:1px solid #90CCA8;">
+          <div style="font-size:11px;font-weight:700;color:var(--pos-green);margin-bottom:4px;">🔵 Efeito Halo Confirmado</div>
+          <div style="font-size:11px;color:var(--text-mid);">organic <strong>+27,8%</strong> MoM e cpc <strong>+117,8%</strong> MoM crescendo juntos — sem canibalização. Evento Revestir amplificou ambos os canais do Google simultaneamente.</div>
+        </div>
+      </div>
+      <!-- YOY OM -->
+      <div>
+        <div class="sec-title blue">Origem/Mídia — YoY (top 10)</div>
+        <div style="background:var(--white);border:1px solid var(--divider);border-radius:8px;overflow:hidden;margin-bottom:10px;">
+          <div style="background:var(--doka-blue);padding:6px 12px;display:grid;grid-template-columns:1fr 70px 56px 80px;gap:6px;">
+            <span style="font-size:10px;color:#fff;font-weight:700;font-family:'Montserrat',sans-serif;">ORIGEM / MÍDIA</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.8);text-align:right;">MAR/26</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.8);text-align:center;">MAR/25</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.8);text-align:right;">VAR.</span>
+          </div>
+          <div id="om-yoy-doka-list"></div>
+        </div>
+        <div style="padding:10px 14px;background:var(--warn-light);border-radius:6px;border:1px solid #F0C860;">
+          <div style="font-size:11px;font-weight:700;color:var(--warn-amber);margin-bottom:4px;">⚠️ google/organic -4,5% YoY (user-attr)</div>
+          <div style="font-size:11px;color:var(--text-mid);">Mas SC confirma cliques <strong>+44% YoY</strong>. Divergência = IA Overview interceptando queries informacionais. Canal está saudável — não é erosão estrutural.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-ftr"><span>OM_MOM_DOKA_MAR26.csv (158 combinações · 2 blocos) · OM_YOY_DOKA_MAR26.csv (148 combinações · 2 blocos) · Atrib. YoY: primera origem/usuário</span><span class="pg">4 / 13</span></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 05 — SEARCH CONSOLE DOKA
+══════════════════════════════════════════════════════ -->
+<div class="slide" id="s5">
+  <div class="slide-hdr">
+    <div class="accent-bar sc"></div>
+    <div class="hdr-inner">
+      <span class="brand-tag tag-sc">Search Console — Doka</span>
+      <div><div class="hdr-title">Desempenho Orgânico · Consultas · Dispositivos · Histórico</div><div class="hdr-sub">GS_MOM_DOKA_MAR26.zip + GS_YOY_DOKA_MAR26.zip · 6 CSVs cada · Immersi não possui SC</div></div>
+      <div class="hdr-source">Filtros.csv: Pesquisa Web<br>01/03/2026–31/03/2026</div>
+    </div>
+  </div>
+  <div class="content-sm">
+    <!-- Row 1: KPIs + devices -->
+    <div class="g4 gap-8" style="margin-bottom:12px;">
+      <div class="stat-block" style="border-top:3px solid var(--sc-blue);">
+        <div class="big" style="color:var(--sc-blue);">20.525</div>
+        <div class="lbl">Total Cliques Mar/26</div>
+        <div class="sub pos">+49,1% MoM</div>
+        <div class="sub pos">+44,0% YoY</div>
+      </div>
+      <div class="stat-block" style="border-top:3px solid var(--sc-blue);">
+        <div class="big" style="font-size:24px;color:var(--sc-blue);">200.085</div>
+        <div class="lbl">Impressões Snippets</div>
+        <div class="sub pos">+32,9% MoM</div>
+        <div style="font-size:10.5px;color:var(--text-dim);">CTR 5,68% (+0,77pp)</div>
+      </div>
+      <div class="stat-block" style="border-top:3px solid var(--sc-blue);">
+        <div class="big" style="color:var(--sc-blue);">5,78</div>
+        <div class="lbl">Posição Snippets Mar/26</div>
+        <div class="sub pos">Fev/26: 5,92 · Jan/26: 6,28</div>
+        <div style="font-size:10.5px;color:var(--text-dim);">Mar/25: 8,63 · Jul/25: 10,8</div>
+      </div>
+      <div class="stat-block" style="border-top:3px solid var(--pos-green);">
+        <div class="big" style="color:var(--pos-green);">+13.760%</div>
+        <div class="lbl">Snippets YoY</div>
+        <div style="font-size:10.5px;color:var(--text-dim);">82 cliques mar/25</div>
+        <div style="font-size:10.5px;color:var(--pos-green);font-weight:700;">11.363 cliques mar/26</div>
+      </div>
+    </div>
+    <!-- Row 2: Devices + Top Queries + Top Pages -->
+    <div class="g3" style="gap:12px;">
+      <!-- Dispositivos -->
+      <div>
+        <div class="sec-title sc" style="margin-bottom:8px;">Dispositivos</div>
+        <div class="box sc" style="padding:12px;">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+                <span style="font-size:12px;font-weight:700;color:var(--doka-dark);">Computador</span>
+                <span style="font-family:'Montserrat',sans-serif;font-size:18px;font-weight:900;color:var(--sc-blue);">15.711</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim);">
+                <span>76,6% dos cliques · CTR 9,65%</span>
+                <span style="color:var(--pos-green);font-weight:700;">+55,4% MoM</span>
+              </div>
+              <div class="prog-bar"><div class="prog-fill" style="width:76.6%;background:var(--sc-blue);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+                <span style="font-size:12px;color:var(--text-mid);">Celular</span>
+                <span style="font-family:'Montserrat',sans-serif;font-size:16px;font-weight:700;color:var(--text-mid);">4.764</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim);">
+                <span>23,2% dos cliques · CTR 1,52%</span>
+                <span style="color:var(--pos-green);font-weight:700;">+31,5% MoM</span>
+              </div>
+              <div class="prog-bar"><div class="prog-fill" style="width:23.2%;background:var(--imm-teal);"></div></div>
+            </div>
+          </div>
+          <div style="margin-top:10px;padding:8px;background:rgba(255,255,255,0.6);border-radius:6px;">
+            <span style="font-size:11px;color:var(--warn-amber);font-weight:700;">CTR Desktop 9,65% vs Mobile 1,52% = gap de 6,3×</span>
+            <div style="font-size:10.5px;color:var(--text-dim);margin-top:2px;">Patrícia pesquisa em desktop — decisão de compra complexa</div>
+          </div>
+        </div>
+      </div>
+      <!-- Top queries -->
+      <div>
+        <div class="sec-title sc" style="margin-bottom:8px;">Top 8 Consultas por Cliques</div>
+        <table class="mini-table">
+          <thead><tr><th>Consulta</th><th class="c">Mar/26</th><th class="c">CTR</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">doka</td><td class="c mono">2.750</td><td class="c">51,6%</td></tr>
+            <tr><td class="mono">doka metais</td><td class="c mono">528</td><td class="c">64,9%</td></tr>
+            <tr><td class="mono">doka bath works</td><td class="c mono">326</td><td class="c">50,9%</td></tr>
+            <tr><td class="mono">doka banheiras</td><td class="c mono">103</td><td class="c">52,8%</td></tr>
+            <tr><td class="mono">toalheiro termico doka</td><td class="c mono">96</td><td class="c">44,4%</td></tr>
+            <tr><td class="mono">torneira doka</td><td class="c mono">85</td><td class="c">32,2%</td></tr>
+            <tr style="background:rgba(192,57,43,0.06);"><td class="mono" style="color:var(--neg-red);font-weight:600;">banheira de imersão ⚠️</td><td class="c mono">72</td><td class="c neg">1,17%</td></tr>
+            <tr><td class="mono">toalheiro doka</td><td class="c mono">62</td><td class="c">41,9%</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:6px;padding:7px 10px;background:var(--neg-light);border-radius:5px;font-size:10.5px;color:var(--neg-red);font-weight:700;">
+          🎯 "banheira de imersão": pos. 1,80 + 6.153 impressões + CTR 1,17% = oportunidade +115 cliques/mês reescrevendo a meta description
+        </div>
+      </div>
+      <!-- Top pages -->
+      <div>
+        <div class="sec-title sc" style="margin-bottom:8px;">Top 6 Páginas por Cliques + Posição YoY</div>
+        <table class="mini-table">
+          <thead><tr><th>Página</th><th class="c">Mar/26</th><th class="c">Pos 26</th><th class="c">Pos 25</th></tr></thead>
+          <tbody>
+            <tr style="background:rgba(26,122,68,0.06);"><td class="mono" style="color:var(--pos-green);font-weight:600;">/ homepage ★</td><td class="c mono">3.623</td><td class="c pos">3,46</td><td class="c neg">33,52</td></tr>
+            <tr><td class="mono" style="font-size:9.5px;">/novidades/dimensoes-banheiro</td><td class="c mono">954</td><td class="c">2,92</td><td class="c">4,86</td></tr>
+            <tr><td class="mono">/categorias/metais/</td><td class="c mono">690</td><td class="c">2,98</td><td class="c">4,39</td></tr>
+            <tr><td class="mono" style="font-size:9.5px;">/novidades/tendencia-banheiro</td><td class="c mono">602</td><td class="c">3,46</td><td class="c">9,94</td></tr>
+            <tr style="background:rgba(26,74,158,0.06);"><td class="mono" style="font-size:9.5px;">/categ/toalheiros-termicos/ ★</td><td class="c mono">496</td><td class="c">4,46</td><td class="c">2,51</td></tr>
+            <tr><td class="mono">/produto/acabamento-valvula</td><td class="c mono">305</td><td class="c">5,80</td><td class="c">15,68</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:6px;padding:7px 10px;background:var(--pos-light);border-radius:5px;font-size:10.5px;color:var(--pos-green);font-weight:700;">
+          Homepage: saltou 30 posições YoY (33,52→3,46). Maior ganho SEO do histórico da marca.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-ftr"><span>GS_MOM_DOKA_MAR26.zip · GS_YOY_DOKA_MAR26.zip (Aspecto da pesquisa · Dispositivos · Consultas · Páginas · Países) · Immersi: SC não configurado</span><span class="pg">5 / 13</span></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 06 — IMMERSI GA4 TOTAIS
+══════════════════════════════════════════════════════ -->
+<div class="slide" id="s6">
+  <div class="slide-hdr">
+    <div class="accent-bar teal"></div>
+    <div class="hdr-inner">
+      <span class="brand-tag tag-imm">Immersi</span>
+      <div><div class="hdr-title">GA4 — Totais & Leitura Correta do Mês</div><div class="hdr-sub">Formulário GA4 · Março 2026 · Denominadores para todas as 4 tabelas OR e OM da Immersi</div></div>
+      <div class="hdr-source">Immersi não possui Search Console<br>configurado — monitoramento via GA4</div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="g3" style="gap:16px;margin-bottom:16px;">
+      <div style="background:var(--imm-light);border:1px solid #A0D4E8;border-radius:8px;padding:18px;border-top:3px solid var(--imm-teal);">
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--imm-teal);margin-bottom:12px;">Março 2026 — Atual</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;"><span style="font-size:13px;color:var(--text-dim);">Total Usuários</span><span style="font-family:'Montserrat',sans-serif;font-size:28px;font-weight:900;color:var(--text);">2.084</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;"><span style="font-size:13px;color:var(--text-dim);">Novos Usuários</span><span style="font-family:'Montserrat',sans-serif;font-size:22px;font-weight:700;color:var(--text);">1.809</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:13px;color:var(--text-dim);">% Novos</span><span style="font-family:'Montserrat',sans-serif;font-size:20px;font-weight:700;color:var(--pos-green);">86,8%</span></div>
+      </div>
+      <div style="background:var(--off-white);border:1px solid var(--divider);border-radius:8px;padding:18px;">
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-dim);margin-bottom:12px;">Fevereiro 2026 — MoM ref.</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;"><span style="font-size:13px;color:var(--text-dim);">Total Usuários</span><span style="font-family:'Montserrat',sans-serif;font-size:24px;font-weight:700;color:var(--text-mid);">2.388</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;"><span style="font-size:13px;color:var(--text-dim);">Novos Usuários</span><span style="font-family:'Montserrat',sans-serif;font-size:20px;font-weight:600;color:var(--text-mid);">2.075</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:13px;color:var(--text-dim);">% Novos</span><span style="font-family:'Montserrat',sans-serif;font-size:18px;font-weight:600;color:var(--text-mid);">86,9%</span></div>
+      </div>
+      <div style="background:var(--off-white);border:1px solid var(--divider);border-radius:8px;padding:18px;">
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-dim);margin-bottom:12px;">Março 2025 — YoY ref.</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;"><span style="font-size:13px;color:var(--text-dim);">Total Usuários</span><span style="font-family:'Montserrat',sans-serif;font-size:24px;font-weight:700;color:var(--text-mid);">3.666</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;"><span style="font-size:13px;color:var(--text-dim);">Novos Usuários</span><span style="font-family:'Montserrat',sans-serif;font-size:20px;font-weight:600;color:var(--text-mid);">3.265</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:13px;color:var(--text-dim);">% Novos</span><span style="font-family:'Montserrat',sans-serif;font-size:18px;font-weight:600;color:var(--text-mid);">89,1%</span></div>
+      </div>
+    </div>
+    <!-- Variations + explanation -->
+    <div class="g2" style="gap:12px;margin-bottom:14px;">
+      <div class="box neg">
+        <div class="box-title" style="color:var(--neg-red);">Variação MoM Aparente — -12,7%</div>
+        <div style="font-size:12px;color:var(--text-mid);">Causa direta: meta-Immersi/cpc caiu <strong>-47,6% MoM</strong> porque a campanha "Entre Marés" só iniciou em 16/03. <strong>A segunda quinzena com campanha plena deve reverter essa queda em abril.</strong></div>
+      </div>
+      <div class="box pos">
+        <div class="box-title" style="color:var(--pos-green);">YoY Real ex-Pinterest: +5,0%</div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <div>
+            <div style="font-size:11px;color:var(--text-dim);">Base mar/25 total</div>
+            <div style="font-family:'Montserrat',sans-serif;font-size:20px;font-weight:700;color:var(--text);">3.666</div>
+          </div>
+          <div style="font-size:18px;color:var(--neg-red);font-weight:700;">−1.681</div>
+          <div>
+            <div style="font-size:11px;color:var(--text-dim);">Base comparável</div>
+            <div style="font-family:'Montserrat',sans-serif;font-size:20px;font-weight:700;color:var(--text-mid);">1.985</div>
+          </div>
+          <div style="font-size:18px;color:var(--pos-green);font-weight:700;">→</div>
+          <div>
+            <div style="font-size:11px;color:var(--text-dim);">Mar/26</div>
+            <div style="font-family:'Montserrat',sans-serif;font-size:24px;font-weight:900;color:var(--pos-green);">+5,0%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="g3" style="gap:10px;">
+      <div class="insight teal"><span class="ico">📊</span><div class="txt"><strong>google +25,4% MoM</strong> com total caindo. Orgânico crescendo quando pago recua — brand awareness acumulado convertendo em busca espontânea.</div></div>
+      <div class="insight warn"><span class="ico">⚠️</span><div class="txt"><strong>site-immersi: 86 → 8 usuários MoM (-90,7%).</strong> Link-bio Instagram Immersi praticamente inativo. Verificar urgente.</div></div>
+      <div class="insight"><span class="ico">💡</span><div class="txt">Immersi não possui SC — diagnóstico de posições orgânicas e queries só disponível via GA4 (google/organic).</div></div>
+    </div>
+  </div>
+  <div class="slide-ftr"><span>Formulário GA4 · Denominadores: Mar/26=2.084 | Fev/26=2.388 | Mar/25=3.666</span><span class="pg">6 / 13</span></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 07 — IMMERSI ORIGENS MoM + YoY
+══════════════════════════════════════════════════════ -->
+<div class="slide" id="s7">
+  <div class="slide-hdr">
+    <div class="accent-bar teal"></div>
+    <div class="hdr-inner">
+      <span class="brand-tag tag-imm">Immersi</span>
+      <div><div class="hdr-title">Principais Origens & Mídias — MoM & YoY</div><div class="hdr-sub">OR_MOM + OM_MOM + OR_YOY + OM_YOY _IMMERSI_MAR26.csv · Sinal forte = >200 usuários</div></div>
+      <div class="hdr-source">Denom. Mar/26: 2.084 | Fev/26: 2.388<br>Mar/25: 3.666</div>
+    </div>
+  </div>
+  <div class="content-sm">
+    <div class="g2" style="gap:20px;">
+      <!-- MOM IMMERSI -->
+      <div>
+        <div class="sec-title teal">Origens/Mídias — MoM</div>
+        <div style="background:var(--white);border:1px solid var(--divider);border-radius:8px;overflow:hidden;margin-bottom:10px;">
+          <div style="background:var(--imm-teal);padding:6px 12px;display:grid;grid-template-columns:1fr 70px 60px 80px;gap:6px;">
+            <span style="font-size:10px;color:#fff;font-weight:700;font-family:'Montserrat',sans-serif;">ORIGEM / MÍDIA</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.8);text-align:right;">USR</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.8);text-align:center;">% TRÁF</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.8);text-align:right;">VAR. MoM</span>
+          </div>
+          <div id="imm-mom-list"></div>
+        </div>
+        <div style="padding:9px 12px;background:var(--warn-light);border:1px solid #E8C890;border-radius:6px;">
+          <span style="font-size:11px;color:var(--warn-amber);font-weight:700;">⚠️ Concentração top 3 = 73,0%</span> — google(34,8%) + meta-Immersi(25,2%) + direct(13%). Acima do limiar de 70%.
+        </div>
+      </div>
+      <!-- YOY IMMERSI -->
+      <div>
+        <div class="sec-title teal">Origens/Mídias — YoY + ex-Pinterest</div>
+        <div style="background:var(--white);border:1px solid var(--divider);border-radius:8px;overflow:hidden;margin-bottom:10px;">
+          <div style="background:var(--imm-teal);padding:6px 12px;display:grid;grid-template-columns:1fr 70px 60px 80px;gap:6px;">
+            <span style="font-size:10px;color:#fff;font-weight:700;font-family:'Montserrat',sans-serif;">ORIGEM / MÍDIA</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.8);text-align:right;">MAR/26</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.8);text-align:center;">MAR/25</span>
+            <span style="font-size:10px;color:rgba(255,255,255,0.8);text-align:right;">VAR. YoY</span>
+          </div>
+          <div id="imm-yoy-list"></div>
+        </div>
+        <div style="padding:7px 12px;background:var(--neg-light);border:1px solid #E8A8A0;border-radius:6px;font-size:11px;">
+          <span style="color:var(--neg-red);font-weight:700;">pinterest/cpc: 1.681 usuários (45,8%) em mar/25 → 0 em mar/26.</span> Canal descontinuado.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-ftr"><span>OR_MOM_IMMERSI (25 origens · 2 blocos) · OM_MOM_IMMERSI (31 comb.) · OR_YOY_IMMERSI (30 origens) · OM_YOY_IMMERSI (37 comb.)</span><span class="pg">7 / 13</span></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 08 — INSTAGRAM DOKA + IMMERSI
+══════════════════════════════════════════════════════ -->
+<div class="slide" id="s8">
+  <div class="slide-hdr">
+    <div class="accent-bar soc"></div>
+    <div class="hdr-inner">
+      <span class="brand-tag tag-soc">Redes Sociais</span>
+      <div><div class="hdr-title">Instagram — Doka Bathworks & Immersi</div><div class="hdr-sub">Fonte: Relatório Luísa.pdf · Março 2026</div></div>
+    </div>
+  </div>
+  <div class="content-sm">
+    <div class="g2" style="gap:20px;">
+      <!-- DOKA IG -->
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--doka-blue);"></div>
+          <span style="font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:var(--doka-dark);">Instagram Doka Bathworks</span>
+        </div>
+        <div class="g3 gap-8" style="margin-bottom:10px;">
+          <div class="stat-block"><div class="big" style="font-size:24px;">75.046</div><div class="lbl">Seguidores</div><div class="sub pos">+2,8% (+2.491)</div></div>
+          <div class="stat-block"><div class="big" style="font-size:22px;color:var(--doka-blue);">493.636</div><div class="lbl">Visualizações</div></div>
+          <div class="stat-block"><div class="big" style="font-size:22px;color:var(--doka-blue);">9.167</div><div class="lbl">Interações</div></div>
+        </div>
+        <div class="g2 gap-8" style="margin-bottom:10px;">
+          <div class="kpi pos"><div class="lbl">Alcance</div><div class="val sm">145.459</div><div class="delta pos">+256,8% MoM</div><div class="note">44,5% por anúncios · 69,4% não-seg.</div></div>
+          <div class="kpi pos"><div class="lbl">Toques para links</div><div class="val sm">842</div><div class="delta pos">+188,4% MoM</div><div class="note">Visitas perfil: 8.620 (+149,1%)</div></div>
+        </div>
+        <div style="background:var(--off-white);border:1px solid var(--divider);border-radius:8px;padding:10px 12px;">
+          <div style="font-size:11px;font-weight:700;color:var(--text-mid);margin-bottom:8px;">Interações por formato</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:11px;color:var(--text-mid);min-width:80px;font-weight:700;color:var(--pos-green);">Reels ★</span><div style="flex:1;height:12px;background:var(--doka-light);border-radius:4px;overflow:hidden;"><div style="width:55.4%;height:100%;background:var(--pos-green);border-radius:4px;"></div></div><span style="font-size:12px;font-weight:700;color:var(--pos-green);min-width:44px;text-align:right;">55,4%</span></div>
+            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:11px;color:var(--text-mid);min-width:80px;">Posts feed</span><div style="flex:1;height:12px;background:var(--doka-light);border-radius:4px;overflow:hidden;"><div style="width:23.9%;height:100%;background:var(--doka-blue);border-radius:4px;"></div></div><span style="font-size:12px;font-weight:700;min-width:44px;text-align:right;">23,9%</span></div>
+            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:11px;color:var(--text-mid);min-width:80px;">Stories</span><div style="flex:1;height:12px;background:var(--doka-light);border-radius:4px;overflow:hidden;"><div style="width:20.8%;height:100%;background:var(--doka-mid);border-radius:4px;"></div></div><span style="font-size:12px;font-weight:700;min-width:44px;text-align:right;">20,8%</span></div>
+          </div>
+        </div>
+        <div class="insight pos mt8"><span class="ico">📊</span><div class="txt">842 toques Instagram → ~768 sessões no GA4 (story 387 + link-bio 381). Taxa toque→site de ~91%.</div></div>
+      </div>
+      <!-- IMMERSI IG -->
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--imm-teal);"></div>
+          <span style="font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:var(--doka-dark);">Instagram Immersi</span>
+        </div>
+        <div class="g3 gap-8" style="margin-bottom:10px;">
+          <div class="stat-block"><div class="big" style="font-size:24px;">11.045</div><div class="lbl">Seguidores</div><div class="sub pos">+2,0% (+287)</div></div>
+          <div class="stat-block"><div class="big" style="font-size:22px;color:var(--imm-teal);">136.188</div><div class="lbl">Visualizações</div></div>
+          <div class="stat-block"><div class="big" style="font-size:22px;color:var(--imm-teal);">1.249</div><div class="lbl">Interações</div></div>
+        </div>
+        <div class="g2 gap-8" style="margin-bottom:10px;">
+          <div class="kpi warn"><div class="lbl">Alcance</div><div class="val sm">79.854</div><div class="delta pos">+146,4% MoM</div><div class="note" style="color:var(--warn-amber);font-weight:700;">⚠️ 83% por anúncios</div></div>
+          <div class="kpi neg"><div class="lbl">Visitas ao perfil</div><div class="val sm">1.258</div><div class="delta neg">-2,9% MoM</div><div class="note">Toques links: 149 (+22,1%)</div></div>
+        </div>
+        <div style="background:var(--off-white);border:1px solid var(--divider);border-radius:8px;padding:10px 12px;">
+          <div style="font-size:11px;font-weight:700;color:var(--text-mid);margin-bottom:8px;">Interações por formato</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:11px;color:var(--text-mid);min-width:80px;font-weight:700;color:var(--pos-green);">Posts feed ★</span><div style="flex:1;height:12px;background:var(--imm-light);border-radius:4px;overflow:hidden;"><div style="width:53.1%;height:100%;background:var(--pos-green);border-radius:4px;"></div></div><span style="font-size:12px;font-weight:700;color:var(--pos-green);min-width:44px;text-align:right;">53,1%</span></div>
+            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:11px;color:var(--text-mid);min-width:80px;">Stories</span><div style="flex:1;height:12px;background:var(--imm-light);border-radius:4px;overflow:hidden;"><div style="width:32.4%;height:100%;background:var(--imm-teal);border-radius:4px;"></div></div><span style="font-size:12px;font-weight:700;min-width:44px;text-align:right;">32,4%</span></div>
+            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:11px;color:var(--text-mid);min-width:80px;">Reels</span><div style="flex:1;height:12px;background:var(--imm-light);border-radius:4px;overflow:hidden;"><div style="width:14.5%;height:100%;background:#90C0D0;border-radius:4px;"></div></div><span style="font-size:12px;font-weight:700;min-width:44px;text-align:right;">14,5%</span></div>
+          </div>
+        </div>
+        <div class="insight neg mt8"><span class="ico">⚠️</span><div class="txt"><strong>83% do alcance por anúncios:</strong> quando verba pausa, alcance colapsa. Explica a queda -12,7% MoM no GA4 de Immersi.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-ftr"><span>Fonte: Relatório Luísa.pdf · Março 2026 · Instagram Doka + Instagram Immersi</span><span class="pg">8 / 13</span></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 09 — FACEBOOK + YOUTUBE + LINKEDIN
+══════════════════════════════════════════════════════ -->
+<div class="slide" id="s9">
+  <div class="slide-hdr">
+    <div class="accent-bar soc"></div>
+    <div class="hdr-inner">
+      <span class="brand-tag tag-soc">Redes Sociais</span>
+      <div><div class="hdr-title">Facebook · YouTube · LinkedIn</div><div class="hdr-sub">Facebook: Relatório Luísa.pdf · YouTube + LinkedIn: Relatório Luana.docx · Março 2026</div></div>
+    </div>
+  </div>
+  <div class="content-sm">
+    <div class="g3" style="gap:16px;">
+      <!-- Facebook -->
+      <div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:var(--doka-dark);margin-bottom:10px;">📘 Facebook</div>
+        <div class="g2 gap-8" style="margin-bottom:10px;">
+          <div class="stat-block" style="border-top:3px solid var(--doka-blue);"><div class="big" style="font-size:22px;">138.777</div><div class="lbl">Doka — Views</div><div class="sub pos">+300% MoM</div></div>
+          <div class="stat-block" style="border-top:3px solid var(--neg-red);"><div class="big" style="font-size:22px;color:var(--neg-red);">84.763</div><div class="lbl">Immersi — Views</div><div class="sub neg">-2,7% MoM</div></div>
+        </div>
+        <div style="padding:10px;background:var(--off-white);border:1px solid var(--divider);border-radius:8px;margin-bottom:8px;">
+          <div style="font-size:11px;font-weight:700;color:var(--text-mid);margin-bottom:6px;">Doka — detalhes</div>
+          <div style="font-size:11px;color:var(--text-dim);">Visualizadores únicos: <strong>86.724</strong><br>97,9% não-seguidores · 2,1% seguidores<br>Conteúdo: Link 50,8% · Reels 43,4%</div>
+        </div>
+        <div class="insight"><span class="ico">📊</span><div class="txt"><strong>Facebook = awareness, não tráfego.</strong> +300% views mas apenas +4,4% de cliques GA4 via m.facebook.com. Vitrine de marca.</div></div>
+      </div>
+      <!-- YouTube -->
+      <div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:var(--doka-dark);margin-bottom:10px;">▶️ YouTube Doka</div>
+        <div class="g2 gap-8" style="margin-bottom:10px;">
+          <div class="stat-block" style="border-top:3px solid #FF0000;"><div class="big" style="font-size:22px;color:#CC0000;">9.037</div><div class="lbl">Visualizações</div><div class="sub pos">+40,7% MoM</div></div>
+          <div class="stat-block" style="border-top:3px solid #FF0000;"><div class="big" style="font-size:22px;color:#CC0000;">136,2h</div><div class="lbl">Tempo exibição</div><div class="sub pos">+38,7% MoM</div></div>
+        </div>
+        <div style="padding:10px;background:var(--off-white);border:1px solid var(--divider);border-radius:8px;margin-bottom:8px;">
+          <div style="font-size:11px;font-weight:700;color:var(--text-mid);margin-bottom:6px;">Inscritos: 1.053 (+6 líquidos)</div>
+          <div style="font-size:11px;color:var(--text-dim);margin-bottom:6px;">Pesquisa YT: 37,8% ↓ | Playlists: 14,0% ↑↑</div>
+          <div style="display:flex;align-items:center;gap:6px;"><div style="flex:1;height:10px;background:#F0F0F0;border-radius:4px;overflow:hidden;"><div style="width:14%;height:100%;background:var(--pos-green);"></div></div><span style="font-size:11px;color:var(--pos-green);font-weight:700;">Playlists +8,6pp ★</span></div>
+        </div>
+        <div class="insight pos"><span class="ico">💡</span><div class="txt">Playlists 5,4%→14,0%: usuários consumindo sequências. Sinal de autoridade. Mais consumo sem mais inscritos → CTA de inscrição nos vídeos.</div></div>
+      </div>
+      <!-- LinkedIn -->
+      <div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:var(--doka-dark);margin-bottom:10px;">💼 LinkedIn Doka</div>
+        <div class="g2 gap-8" style="margin-bottom:10px;">
+          <div class="stat-block" style="border-top:3px solid #0077B5;"><div class="big" style="font-size:22px;color:#005E93;">3.161</div><div class="lbl">Impressões</div><div class="sub pos">+579,8% MoM</div><div style="font-size:10px;color:var(--text-dim);">Fev/26: 465 (0 posts)</div></div>
+          <div class="stat-block" style="border-top:3px solid #0077B5;"><div class="big" style="font-size:22px;color:#005E93;">94</div><div class="lbl">Reações</div><div class="sub pos">+2.250% MoM</div><div style="font-size:10px;color:var(--text-dim);">Comentários: 6 · Compart.: 2</div></div>
+        </div>
+        <div style="padding:10px;background:var(--off-white);border:1px solid var(--divider);border-radius:8px;margin-bottom:8px;">
+          <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px;">6 posts em março (1 vaga de emprego)</div>
+          <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px;">Fevereiro: <strong style="color:var(--neg-red);">0 posts</strong> — base distorcida</div>
+          <div style="font-size:11px;font-weight:700;color:var(--pos-green);">89 usuários no site (GA4) ÷ 3.161 = CTR 2,8% para site</div>
+        </div>
+        <div class="insight pos"><span class="ico">🏢</span><div class="txt"><strong>89 visitantes B2B confirmados.</strong> LinkedIn para lojistas, construtoras, especificadores. Conteúdo técnico tem potencial ainda inexplorado.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-ftr"><span>Fonte: Relatório Luísa.pdf (Facebook) · Relatório Luana.docx (YouTube + LinkedIn) · Março 2026</span><span class="pg">9 / 13</span></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 10 — PINTEREST + TIKTOK
+══════════════════════════════════════════════════════ -->
+<div class="slide" id="s10">
+  <div class="slide-hdr">
+    <div class="accent-bar soc"></div>
+    <div class="hdr-inner">
+      <span class="brand-tag tag-soc">Redes Sociais</span>
+      <div><div class="hdr-title">Pinterest · TikTok Doka · TikTok Immersi</div><div class="hdr-sub">Pinterest: Relatório Luana.docx · TikTok: Relatório Luísa.pdf · Março 2026</div></div>
+    </div>
+  </div>
+  <div class="content-sm">
+    <div class="g3" style="gap:16px;">
+      <!-- Pinterest -->
+      <div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:var(--neg-red);margin-bottom:10px;">📌 Pinterest Doka</div>
+        <div class="g2 gap-8" style="margin-bottom:10px;">
+          <div class="stat-block" style="border-top:3px solid var(--neg-red);"><div class="big" style="font-size:26px;color:var(--neg-red);">11</div><div class="lbl">Cliques saída (site)</div><div class="sub neg">-93,2% MoM</div><div style="font-size:10.5px;color:var(--text-dim);">Fev/26: 161</div></div>
+          <div class="stat-block"><div class="big" style="font-size:26px;color:var(--text-mid);">168</div><div class="lbl">Salvamentos</div><div class="sub neg">-3,4% MoM</div><div style="font-size:10.5px;color:var(--text-dim);">Fev/26: 174</div></div>
+        </div>
+        <div class="err-banner" style="margin-bottom:10px;font-size:11px;">⚠️ O dashboard Pinterest mostra "+450%". É erro de leitura do período comparativo — os números absolutos (161→11) confirmam queda real.</div>
+        <div class="insight neg"><span class="ico">🎯</span><div class="txt">168 salvamentos = conteúdo ainda tem valor de inspiração. Verificar se pins têm links válidos. Considerar Pinterest orgânico básico (2–3 pins/sem com imagens do Instagram) — custo marginal quase zero.</div></div>
+      </div>
+      <!-- TikTok Doka -->
+      <div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:var(--warn-amber);margin-bottom:10px;">🎵 TikTok Doka</div>
+        <div class="g2 gap-8" style="margin-bottom:10px;">
+          <div class="stat-block" style="border-top:3px solid var(--warn-amber);"><div class="big" style="font-size:26px;color:var(--warn-amber);">2.400</div><div class="lbl">Visualizações</div><div class="sub pos">+22,5% MoM</div></div>
+          <div class="stat-block" style="border-top:3px solid var(--neg-red);"><div class="big" style="font-size:26px;color:var(--neg-red);">0</div><div class="lbl">Posts em março</div><div style="font-size:11px;color:var(--neg-red);margin-top:4px;">Sem publicações</div></div>
+        </div>
+        <div style="padding:10px;background:var(--off-white);border:1px solid var(--divider);border-radius:8px;margin-bottom:8px;">
+          <div style="font-size:11px;font-weight:700;color:var(--text-mid);margin-bottom:6px;">Origem do tráfego</div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;justify-content:space-between;"><span style="font-size:11px;color:var(--text-mid);">Pesquisa</span><span style="font-size:12px;font-weight:700;color:var(--warn-amber);">67,4%</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="font-size:11px;color:var(--text-mid);">Perfil pessoal</span><span style="font-size:12px;font-weight:700;">20,1%</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="font-size:11px;color:var(--text-mid);">Para Ti</span><span style="font-size:12px;font-weight:700;">12,5%</span></div>
+          </div>
+        </div>
+        <div class="insight warn"><span class="ico">📢</span><div class="txt">2.400 visualizações sem posts. Sem consistência, o algoritmo não distribui. Frequência mínima de 2×/semana necessária para crescer.</div></div>
+      </div>
+      <!-- TikTok Immersi -->
+      <div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:var(--neg-red);margin-bottom:10px;">🎵 TikTok Immersi</div>
+        <div class="g2 gap-8" style="margin-bottom:10px;">
+          <div class="stat-block" style="border-top:3px solid var(--neg-red);"><div class="big" style="font-size:26px;color:var(--neg-red);">7</div><div class="lbl">Visualizações</div><div style="font-size:11px;color:var(--neg-red);margin-top:4px;">~0 · perfil inativo</div></div>
+          <div class="stat-block" style="border-top:3px solid var(--neg-red);"><div class="big" style="font-size:26px;color:var(--neg-red);">0</div><div class="lbl">Posts em março</div><div style="font-size:11px;color:var(--neg-red);margin-top:4px;">100% tráfego p/ busca</div></div>
+        </div>
+        <div style="padding:10px;background:var(--off-white);border:1px solid var(--divider);border-radius:8px;margin-bottom:8px;">
+          <div style="font-size:11px;font-weight:700;color:var(--text-mid);margin-bottom:6px;">Termos buscados no TikTok</div>
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <div style="display:flex;justify-content:space-between;"><span style="font-size:11px;color:var(--text-mid);">"misturador para banheira"</span><span style="font-size:11px;font-weight:700;">16,7%</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="font-size:11px;font-weight:700;color:var(--pos-green);">"Immerse é bom?" ← oport.</span><span style="font-size:11px;font-weight:700;">8,3%</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="font-size:11px;color:var(--text-mid);">"banheiro spa sem gastar"</span><span style="font-size:11px;font-weight:700;">8,3%</span></div>
+          </div>
+        </div>
+        <div class="insight pos"><span class="ico">🔍</span><div class="txt"><strong>"Immerse é bom?"</strong> = intent de avaliação de marca não capturado. Um vídeo de depoimento resolveria isso.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-ftr"><span>Fonte: Relatório Luana.docx (Pinterest) · Relatório Luísa.pdf (TikTok Doka + TikTok Immersi) · Março 2026</span><span class="pg">10 / 13</span></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 11 — HISTÓRICO SÉRIES TEMPORAIS
+══════════════════════════════════════════════════════ -->
+<div class="slide" id="s11">
+  <div class="slide-hdr">
+    <div class="accent-bar"></div>
+    <div class="hdr-inner">
+      <span class="brand-tag tag-both">Histórico</span>
+      <div><div class="hdr-title">Séries Temporais — Posição SC · Organic · google/cpc vs Organic</div><div class="hdr-sub">Dados compilados dos relatórios mensais · Contexto histórico para leitura de março</div></div>
+    </div>
+  </div>
+  <div class="content-sm">
+    <div class="g2" style="gap:20px;margin-bottom:14px;">
+      <!-- SC position history -->
+      <div>
+        <div class="sec-title sc">Posição Média Snippets — Doka (Search Console)</div>
+        <div style="background:var(--sc-light);border:1px solid #90C0D8;border-radius:8px;padding:12px;">
+          <div style="display:flex;gap:0;align-items:flex-end;height:80px;margin-bottom:8px;border-bottom:2px solid var(--sc-blue);padding-bottom:4px;">
+            <div id="sc-bars" style="display:flex;gap:6px;align-items:flex-end;width:100%;height:100%;"></div>
+          </div>
+          <div id="sc-months" style="display:flex;gap:6px;"></div>
+        </div>
+        <div class="insight pos mt8"><span class="ico">📈</span><div class="txt"><strong>Tendência clara de melhora</strong> desde jul/25 (10,8) até mar/26 (5,78). Jan/26 foi regressão pontual (recesso dez). Trajetória estrutural positiva.</div></div>
+      </div>
+      <!-- organic history -->
+      <div>
+        <div class="sec-title blue">Usuários google/organic — Doka (GA4)</div>
+        <div style="background:var(--doka-light);border:1px solid var(--doka-border);border-radius:8px;padding:12px;">
+          <div style="display:flex;gap:0;align-items:flex-end;height:80px;margin-bottom:8px;border-bottom:2px solid var(--doka-blue);padding-bottom:4px;">
+            <div id="org-bars" style="display:flex;gap:6px;align-items:flex-end;width:100%;height:100%;"></div>
+          </div>
+          <div id="org-months" style="display:flex;gap:6px;"></div>
+        </div>
+        <div class="insight pos mt8"><span class="ico">📈</span><div class="txt"><strong>Mar/26: 10.318</strong> usuários — maior valor orgânico desde out/25. Efeito Revestir + efeito halo de SEO combinados.</div></div>
+      </div>
+    </div>
+    <!-- google cpc vs organic -->
+    <div class="sec-title blue" style="margin-bottom:8px;">Evolução Participação — google/organic vs google/cpc (MoM)</div>
+    <div style="background:var(--off-white);border:1px solid var(--divider);border-radius:8px;padding:12px;">
+      <div style="display:flex;gap:20px;align-items:center;">
+        <div style="flex:1;">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim);margin-bottom:4px;"><span>Fev/26</span><span>Mar/26</span></div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:2px;"><span style="font-size:11px;color:var(--doka-blue);font-weight:700;">organic</span><span style="font-size:11px;font-weight:700;color:var(--doka-blue);">Fev: 51,7% → Mar: 44,3%</span></div>
+              <div style="display:flex;gap:4px;">
+                <div style="height:14px;background:var(--doka-blue);border-radius:3px;width:51.7%;display:flex;align-items:center;padding:0 4px;"><span style="font-size:9px;color:#fff;font-weight:700;">FEV 51,7%</span></div>
+              </div>
+              <div style="display:flex;gap:4px;margin-top:3px;">
+                <div style="height:14px;background:var(--doka-blue);border-radius:3px;width:44.3%;display:flex;align-items:center;padding:0 4px;"><span style="font-size:9px;color:#fff;font-weight:700;">MAR 44,3%</span></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:2px;"><span style="font-size:11px;color:var(--pos-green);font-weight:700;">cpc</span><span style="font-size:11px;font-weight:700;color:var(--pos-green);">Fev: 13,6% → Mar: 19,9%</span></div>
+              <div style="height:14px;background:var(--pos-green);border-radius:3px;width:13.6%;display:flex;align-items:center;padding:0 4px;"><span style="font-size:9px;color:#fff;font-weight:700;">FEV</span></div>
+              <div style="height:14px;background:var(--pos-green);border-radius:3px;width:19.9%;display:flex;align-items:center;padding:0 4px;margin-top:3px;"><span style="font-size:9px;color:#fff;font-weight:700;">MAR 19,9%</span></div>
+            </div>
+          </div>
+        </div>
+        <div style="width:1px;background:var(--divider);align-self:stretch;"></div>
+        <div style="flex:1;">
+          <div style="font-size:11px;font-weight:700;color:var(--text-mid);margin-bottom:8px;">Leitura YoY (cpc vs organic)</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="padding:8px 10px;background:var(--warn-light);border-radius:6px;font-size:11px;color:var(--warn-amber);font-weight:700;">⚠️ organic -4,5% YoY (user-attr.) · 9.886 vs 10.354</div>
+            <div style="padding:8px 10px;background:var(--pos-light);border-radius:6px;font-size:11px;color:var(--pos-green);font-weight:700;">🔵 cpc +258,8% YoY · 4.636 vs 1.292</div>
+            <div style="padding:8px 10px;background:var(--off-white);border-radius:6px;font-size:11px;color:var(--text-mid);">Pinterest/cpc mar/25: 4.850 → 0 em mar/26. Google/cpc compensou a saída do Pinterest.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-ftr"><span>Séries históricas compiladas dos relatórios mensais (jul/25–mar/26) · GA4 + Search Console · Atribuição de sessão</span><span class="pg">11 / 13</span></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 12 — DESTAQUES + ALERTAS
+══════════════════════════════════════════════════════ -->
+<div class="slide" id="s12">
+  <div class="slide-hdr">
+    <div class="accent-bar"></div>
+    <div class="hdr-inner">
+      <span class="brand-tag tag-exec">Síntese</span>
+      <div><div class="hdr-title">Conquistas · Alertas · Sinais a Monitorar</div><div class="hdr-sub">Visão consolidada Doka + Immersi · Março 2026</div></div>
+    </div>
+  </div>
+  <div class="content-sm">
+    <div class="g3" style="gap:14px;">
+      <!-- Conquistas -->
+      <div>
+        <div class="sec-title green" style="margin-bottom:8px;">🔵 Conquistas do Mês</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <div style="padding:9px 12px;background:var(--pos-light);border:1px solid #90CCA8;border-radius:6px;">
+            <div style="font-size:11px;font-weight:700;color:var(--pos-green);">SC Doka — Transformação SEO</div>
+            <div style="font-size:11px;color:var(--text-mid);">20.525 cliques (+44% YoY) · Homepage 33→3 em 12 meses</div>
+          </div>
+          <div style="padding:9px 12px;background:var(--pos-light);border:1px solid #90CCA8;border-radius:6px;">
+            <div style="font-size:11px;font-weight:700;color:var(--pos-green);">Doka +49,3% MoM</div>
+            <div style="font-size:11px;color:var(--text-mid);">Revestir amplificou todos os canais. Efeito halo organic + cpc confirmado.</div>
+          </div>
+          <div style="padding:9px 12px;background:var(--pos-light);border:1px solid #90CCA8;border-radius:6px;">
+            <div style="font-size:11px;font-weight:700;color:var(--pos-green);">QR Code Revestir rastreado</div>
+            <div style="font-size:11px;color:var(--text-mid);">64 usuários · 96,9% novos · 1ª vez com rastreamento físico→digital</div>
+          </div>
+          <div style="padding:9px 12px;background:var(--pos-light);border:1px solid #90CCA8;border-radius:6px;">
+            <div style="font-size:11px;font-weight:700;color:var(--pos-green);">Immersi YoY real +5,0%</div>
+            <div style="font-size:11px;color:var(--text-mid);">Base orgânica crescendo. Ex-Pinterest, a marca está em expansão.</div>
+          </div>
+          <div style="padding:9px 12px;background:var(--pos-light);border:1px solid #90CCA8;border-radius:6px;">
+            <div style="font-size:11px;font-weight:700;color:var(--pos-green);">chatgpt.com: 49 usuários Doka</div>
+            <div style="font-size:11px;color:var(--text-mid);">3º mês consecutivo · jan~15 → fev~27 → mar~49 (+206% YoY)</div>
+          </div>
+        </div>
+      </div>
+      <!-- Alertas -->
+      <div>
+        <div class="sec-title red" style="margin-bottom:8px;">🔴 Alertas Críticos</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <div style="padding:9px 12px;background:var(--neg-light);border:1px solid #E8A8A0;border-radius:6px;">
+            <div style="font-size:11px;font-weight:700;color:var(--neg-red);">site-immersi -90,7% MoM</div>
+            <div style="font-size:11px;color:var(--text-mid);">Link-bio Instagram Immersi praticamente inativo. Verificar urgente.</div>
+          </div>
+          <div style="padding:9px 12px;background:var(--neg-light);border:1px solid #E8A8A0;border-radius:6px;">
+            <div style="font-size:11px;font-weight:700;color:var(--neg-red);">instagram/link-bio -56,8% YoY</div>
+            <div style="font-size:11px;color:var(--text-mid);">Erosão estrutural de social orgânico Doka. Algoritmo IG reduzindo tráfego externo.</div>
+          </div>
+          <div style="padding:9px 12px;background:var(--neg-light);border:1px solid #E8A8A0;border-radius:6px;">
+            <div style="font-size:11px;font-weight:700;color:var(--neg-red);">Pinterest: cliques 161 → 11</div>
+            <div style="font-size:11px;color:var(--text-mid);">-93,2% MoM. Canal sem estratégia ativa. Decisão necessária.</div>
+          </div>
+          <div style="padding:9px 12px;background:var(--warn-light);border:1px solid #E8C890;border-radius:6px;">
+            <div style="font-size:11px;font-weight:700;color:var(--warn-amber);">⚠️ Concentração Doka = 84,8%</div>
+            <div style="font-size:11px;color:var(--text-mid);">3 canais = 84,8% do tráfego. Risco de volatilidade alta.</div>
+          </div>
+          <div style="padding:9px 12px;background:var(--warn-light);border:1px solid #E8C890;border-radius:6px;">
+            <div style="font-size:11px;font-weight:700;color:var(--warn-amber);">⚠️ Immersi 83% alcance = anúncios</div>
+            <div style="font-size:11px;color:var(--text-mid);">Quando verba pausa, alcance colapsa. Dependência estrutural de mídia paga.</div>
+          </div>
+        </div>
+      </div>
+      <!-- Sinais + cross-canal -->
+      <div>
+        <div class="sec-title amber" style="margin-bottom:8px;">🟡 Sinais & Correlações</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <div style="padding:9px 12px;background:var(--warn-light);border:1px solid #E8C890;border-radius:6px;">
+            <div style="font-size:11px;font-weight:700;color:var(--warn-amber);">"banheira de imersão" CTR 1,17%</div>
+            <div style="font-size:11px;color:var(--text-mid);">Posição 1,80 + 6.153 impressões. Meta: CTR 3% = +115 cliques/mês gratuitos.</div>
+          </div>
+          <div style="padding:9px 12px;background:var(--warn-light);border:1px solid #E8C890;border-radius:6px;">
+            <div style="font-size:11px;font-weight:700;color:var(--warn-amber);">Divergência SC vs GA4 organic YoY</div>
+            <div style="font-size:11px;color:var(--text-mid);">SC +44% YoY mas organic -4,5% (user-attr). Hipótese: IA Overview interceptando.</div>
+          </div>
+          <div style="padding:9px 12px;background:var(--doka-light);border:1px solid var(--doka-border);border-radius:6px;">
+            <div style="font-size:11px;font-weight:700;color:var(--doka-blue);">📊 SC × GA4 × Efeito Halo</div>
+            <div style="font-size:11px;color:var(--text-mid);">Investimento SEO gerando retorno composto: posições melhoram → organic cresce → cpc amplifica.</div>
+          </div>
+          <div style="padding:9px 12px;background:var(--doka-light);border:1px solid var(--doka-border);border-radius:6px;">
+            <div style="font-size:11px;font-weight:700;color:var(--doka-blue);">Instagram → GA4 confirmado</div>
+            <div style="font-size:11px;color:var(--text-mid);">842 toques → 768 sessões · 91% taxa de conversão. CTA dos stories funciona.</div>
+          </div>
+          <div style="padding:9px 12px;background:var(--doka-light);border:1px solid var(--doka-border);border-radius:6px;">
+            <div style="font-size:11px;font-weight:700;color:var(--doka-blue);">LinkedIn B2B emergindo</div>
+            <div style="font-size:11px;color:var(--text-mid);">89 sessões GA4. +2.125% YoY. Potencial para lojistas e construtoras ainda inexplorado.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-ftr"><span>Relatório de Performance Digital — Dokabathworks · Março 2026 · Versão 8.2</span><span class="pg">12 / 13</span></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 13 — RECOMENDAÇÕES PRIORITÁRIAS
+══════════════════════════════════════════════════════ -->
+<div class="slide" id="s13">
+  <div class="slide-hdr">
+    <div class="accent-bar"></div>
+    <div class="hdr-inner">
+      <span class="brand-tag tag-exec">Próximos Passos</span>
+      <div><div class="hdr-title">Recomendações Prioritárias para Abril 2026</div><div class="hdr-sub">Ações derivadas da análise de Março · Doka Bathworks + Immersi</div></div>
+    </div>
+  </div>
+  <div class="content-sm">
+    <div class="g3" style="gap:14px;margin-bottom:16px;">
+      <!-- SEO -->
+      <div style="border:1px solid var(--doka-border);border-radius:8px;overflow:hidden;">
+        <div style="background:var(--doka-blue);padding:10px 14px;"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:#fff;letter-spacing:1px;text-transform:uppercase;">🎯 SEO — Ação Imediata</div></div>
+        <div style="padding:12px 14px;background:var(--doka-light);">
+          <div style="font-size:12.5px;color:var(--text);font-weight:700;margin-bottom:6px;">Reescrever title tag: /banheiras-de-imersao/</div>
+          <div style="font-size:11.5px;color:var(--text-mid);">Posição 1,80 + 6.153 impressões + CTR 1,17% = maior oportunidade ativa. Meta: CTR 3% = <strong style="color:var(--pos-green);">+115 cliques/mês</strong> sem custo adicional.</div>
+        </div>
+      </div>
+      <!-- Instagram Immersi -->
+      <div style="border:1px solid #E8A8A0;border-radius:8px;overflow:hidden;">
+        <div style="background:var(--neg-red);padding:10px 14px;"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:#fff;letter-spacing:1px;text-transform:uppercase;">🚨 Instagram Immersi — Urgente</div></div>
+        <div style="padding:12px 14px;background:var(--neg-light);">
+          <div style="font-size:12.5px;color:var(--text);font-weight:700;margin-bottom:6px;">Verificar link-bio do perfil</div>
+          <div style="font-size:11.5px;color:var(--text-mid);">site-immersi caiu de 86 para <strong style="color:var(--neg-red);">8 usuários (-90,7%)</strong>. Link pode estar quebrado ou desatualizado.</div>
+        </div>
+      </div>
+      <!-- CRM Revestir -->
+      <div style="border:1px solid var(--doka-border);border-radius:8px;overflow:hidden;">
+        <div style="background:var(--sc-blue);padding:10px 14px;"><div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:#fff;letter-spacing:1px;text-transform:uppercase;">📊 CRM — Mapear ROI Revestir</div></div>
+        <div style="padding:12px 14px;background:var(--sc-light);">
+          <div style="font-size:12.5px;color:var(--text);font-weight:700;margin-bottom:6px;">Cruzar QR code × oportunidades</div>
+          <div style="font-size:11.5px;color:var(--text-mid);">64 usuários via revestir/qr-code-stand. Quantos viraram oportunidades no CRM? Isso transforma evento em ROI mensurável.</div>
+        </div>
+      </div>
+    </div>
+    <div class="g4" style="gap:10px;">
+      <div style="border:1px solid var(--divider);border-radius:8px;overflow:hidden;">
+        <div style="background:var(--text-mid);padding:8px 12px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:#fff;letter-spacing:1px;text-transform:uppercase;">📹 YouTube — Conversão</div>
+        <div style="padding:10px 12px;background:var(--off-white);font-size:11px;color:var(--text-mid);">Adicionar CTA de inscrição nos primeiros 30s dos vídeos mais assistidos. SEO de títulos com keywords de alta intenção.</div>
+      </div>
+      <div style="border:1px solid var(--divider);border-radius:8px;overflow:hidden;">
+        <div style="background:var(--text-mid);padding:8px 12px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:#fff;letter-spacing:1px;text-transform:uppercase;">📌 Pinterest — Decidir</div>
+        <div style="padding:10px 12px;background:var(--off-white);font-size:11px;color:var(--text-mid);">Pinterest orgânico básico (2–3 pins/sem com imagens já produzidas) OU desativação total. 168 salvamentos indicam potencial residual.</div>
+      </div>
+      <div style="border:1px solid var(--divider);border-radius:8px;overflow:hidden;">
+        <div style="background:var(--text-mid);padding:8px 12px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:#fff;letter-spacing:1px;text-transform:uppercase;">💼 LinkedIn — Conteúdo B2B</div>
+        <div style="padding:10px 12px;background:var(--off-white);font-size:11px;color:var(--text-mid);">Explorar conteúdo técnico ("Como especificar banheira para projetos de alto padrão"). Audiência = especificadores + construtoras.</div>
+      </div>
+      <div style="border:1px solid #E8C890;border-radius:8px;overflow:hidden;">
+        <div style="background:var(--warn-amber);padding:8px 12px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:#fff;letter-spacing:1px;text-transform:uppercase;">⚠️ Dados Faltantes</div>
+        <div style="padding:10px 12px;background:var(--warn-light);font-size:11px;color:var(--text-mid);">Fornecer para completar o ciclo: <strong>Relatório CRM mar/26</strong> + <strong>Relatório Mídia Paga mar/26</strong>.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-ftr"><span>Relatório de Performance Digital — Dokabathworks | Março 2026 | Responsável: Thiago Patrick Tossin | Versão 8.2 | 01/04/2026</span><span class="pg">13 / 13</span></div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- NAV -->
+<div id="nav">
+  <button class="arr" onclick="go(-1)">←</button>
+  <button onclick="gt(1)"  id="nb1"  class="on">01</button>
+  <button onclick="gt(2)"  id="nb2" >02</button>
+  <button onclick="gt(3)"  id="nb3" >03</button>
+  <button onclick="gt(4)"  id="nb4" >04</button>
+  <button onclick="gt(5)"  id="nb5" >05</button>
+  <button onclick="gt(6)"  id="nb6" >06</button>
+  <button onclick="gt(7)"  id="nb7" >07</button>
+  <button onclick="gt(8)"  id="nb8" >08</button>
+  <button onclick="gt(9)"  id="nb9" >09</button>
+  <button onclick="gt(10)" id="nb10">10</button>
+  <button onclick="gt(11)" id="nb11">11</button>
+  <button onclick="gt(12)" id="nb12">12</button>
+  <button onclick="gt(13)" id="nb13">13</button>
+  <button class="arr" onclick="go(1)">→</button>
+  <span class="ctr" id="ctr">1/13</span>
+</div>
+
+<script>
+let cur = 1;
+const tot = 13;
+function gt(n) {
+  document.getElementById('s'+cur).classList.remove('active');
+  document.getElementById('nb'+cur).classList.remove('on');
+  cur = Math.max(1, Math.min(tot, n));
+  document.getElementById('s'+cur).classList.add('active');
+  document.getElementById('nb'+cur).classList.add('on');
+  document.getElementById('ctr').textContent = cur+'/'+tot;
+}
+function go(d) { gt(cur+d); }
+document.addEventListener('keydown', e => {
+  if (e.key==='ArrowRight'||e.key==='ArrowDown') go(1);
+  if (e.key==='ArrowLeft' ||e.key==='ArrowUp')   go(-1);
+});
+
+// ── COLOR HELPERS ──
+function vc(s){ // var class
+  if(!s) return '';
+  s = String(s);
+  if(s.includes('+∞')||(s.startsWith('+')&&!s.startsWith('+0'))) return 'pos';
+  if(s.startsWith('-')&&!s.startsWith('-0')) return 'neg';
+  return '';
+}
+
+// ── BUILD CHANNEL ROWS ──
+function buildRows(id, rows, colA, colB) {
+  // rows: [name, usrMar, pctMar, valComp, varStr]
+  const wrap = document.getElementById(id);
+  if(!wrap) return;
+  rows.forEach((r,i) => {
+    const d = document.createElement('div');
+    d.style.cssText = 'display:grid;grid-template-columns:1fr 70px 60px 80px;gap:6px;padding:5px 12px;border-bottom:1px solid #E8EEF6;align-items:center;' + (i%2===1?'background:#F7F9FD;':'');
+    const cls = vc(r[4]);
+    const clr = cls==='pos'?'var(--pos-green)':cls==='neg'?'var(--neg-red)':'var(--text-dim)';
+    d.innerHTML = `
+      <span style="font-size:10.5px;font-family:monospace;color:var(--text-mid);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${r[0]}</span>
+      <span style="font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:var(--text);text-align:right;">${r[1]}</span>
+      <span style="font-size:11px;color:var(--text-dim);text-align:center;">${r[2]}</span>
+      <span style="font-size:11.5px;font-weight:700;color:${clr};text-align:right;font-family:monospace;">${r[4]||r[3]}</span>
+    `;
+    wrap.appendChild(d);
+  });
+}
+
+// ── SLIDE 03 — DOKA OR MOM ──
+buildRows('mom-doka-list', [
+  ['google',              '14.919','64,0%','10.221','+46,0%'],
+  ['(direct)',             '3.041','13,0%', '2.458','+23,7%'],
+  ['meta-Doka',            '1.816', '7,8%', '1.442','+25,9%'],
+  ['instagram',              '801', '3,4%',   '283','+183,0%'],
+  ['rdstation',              '463', '2,0%',   '171','+170,8%'],
+  ['meta-Immersi',           '356', '1,5%',    '48','+641,7%'],
+  ['bing',                   '354', '1,5%',   '241','+46,9%'],
+  ['dokabathworks.com.br',   '263', '1,1%',   '127','+107,1%'],
+  ['ig',                     '182', '0,8%',    '12','+1.417%'],
+  ['linkedin',                '89', '0,4%',     '0',   '+∞'],
+]);
+
+buildRows('yoy-doka-list', [
+  ['google',             '14.919','64,0%','11.963','+24,7%'],
+  ['(direct)',            '3.041','13,0%', '2.333','+30,3%'],
+  ['meta-Doka',           '1.816', '7,8%',   '583','+211,5%'],
+  ['instagram',             '801', '3,4%', '1.086','-26,2%'],
+  ['rdstation',             '463', '2,0%',   '361','+28,3%'],
+  ['meta-Immersi',          '356', '1,5%',   '405','-12,1%'],
+  ['bing',                  '354', '1,5%',   '277','+27,8%'],
+  ['m.facebook.com',         '94', '0,4%',    '16','+487,5%'],
+  ['linkedin',               '89', '0,4%',     '4','+2.125%'],
+  ['pinterest',               '9', '0,04%','4.902','-99,8%'],
+]);
+
+// ── SLIDE 04 — DOKA OM ──
+buildRows('om-mom-doka-list', [
+  ['google / organic',     '10.318','44,3%', '8.076','+27,8%'],
+  ['google / cpc',          '4.635','19,9%', '2.128','+117,8%'],
+  ['(direct) / (none)',     '3.041','13,0%', '2.458','+23,7%'],
+  ['meta-Doka / cpc',       '1.816', '7,8%', '1.442','+25,9%'],
+  ['rdstation / email',       '463', '2,0%',   '171','+170,8%'],
+  ['instagram / story',       '387', '1,7%',    '66','+486,4%'],
+  ['instagram / link-bio',    '381', '1,6%',   '202','+88,6%'],
+  ['meta-Immersi / cpc',      '356', '1,5%',    '48','+641,7%'],
+  ['revestir / qr-code-stand', '64', '0,3%',     '4','+1.500%'],
+  ['catalogo-digital / doka',  '90', '0,4%',    '12','+650,0%'],
+]);
+
+buildRows('om-yoy-doka-list', [
+  ['google / organic',     '9.886','42,4%','10.354','-4,5%'],
+  ['google / cpc',         '4.636','19,9%', '1.292','+258,8%'],
+  ['(direct) / (none)',    '3.310','14,2%', '2.560','+29,3%'],
+  ['meta-Doka / cpc',      '1.777', '7,6%',   '574','+209,6%'],
+  ['instagram / link-bio',   '374', '1,6%',   '866','-56,8%'],
+  ['instagram / story',      '360', '1,5%',   '193','+86,5%'],
+  ['rdstation / email',      '421', '1,8%',   '313','+34,5%'],
+  ['bing / organic',         '338', '1,5%',   '264','+28,0%'],
+  ['pinterest / cpc',          '0', '0,0%', '4.850','-100%'],
+  ['revestir / qr-code',      '62', '0,3%',     '0','+∞'],
+]);
+
+// ── SLIDE 07 — IMMERSI ──
+buildRows('imm-mom-list', [
+  ['google / organic',       '726','34,8%',  '579','+25,4%'],
+  ['meta-Immersi / cpc',     '526','25,2%','1.004','-47,6%'],
+  ['(direct) / (none)',      '271','13,0%',  '314','-13,7%'],
+  ['m.facebook / referral',  '147', '7,1%',   '12','+1.125%'],
+  ['instagram / link-bio',   '139', '6,7%',  '238','-41,6%'],
+  ['rdstation / email',       '68', '3,3%',   '67', '+1,5%'],
+  ['facebook / referral',     '66', '3,2%',   '10','+560,0%'],
+  ['bing / organic',          '33', '1,6%',   '23', '+43,5%'],
+  ['catalogo / immersi',      '30', '1,4%',   '20', '+50,0%'],
+  ['site-immersi / banner',    '8', '0,4%',   '86', '-90,7%'],
+]);
+
+buildRows('imm-yoy-list', [
+  ['google / organic',       '726','34,8%',  '832','-12,7%'],
+  ['meta-Immersi / cpc',     '526','25,2%',  '294','+78,9%'],
+  ['(direct) / (none)',      '271','13,0%',  '405','-33,1%'],
+  ['m.facebook / referral',  '147', '7,1%',   '11','+1.236%'],
+  ['instagram / link-bio',   '139', '6,7%',  '215','-35,3%'],
+  ['rdstation / email',       '68', '3,3%',   '25','+172,0%'],
+  ['facebook / referral',     '66', '3,2%',   '10','+560,0%'],
+  ['bing / organic',          '33', '1,6%',   '32',  '+3,1%'],
+  ['pinterest / cpc',          '0', '0,0%','1.681','-100%'],
+  ['instagram / story',       '12', '0,6%',    '6','+100,0%'],
+]);
+
+// ── SLIDE 11 — HISTORICAL BARS ──
+const scData = [
+  {m:'Jul/25',v:10.8},{m:'Ago/25',v:8.0},{m:'Set/25',v:7.2},
+  {m:'Out/25',v:5.8},{m:'Nov/25',v:5.6},{m:'Dez/25',v:4.4},
+  {m:'Jan/26',v:6.28},{m:'Fev/26',v:5.92},{m:'Mar/26',v:5.78},
+];
+const scMax = 11;
+scData.forEach(d => {
+  const pct = (d.v/scMax)*100;
+  // Lower position = better (taller bar = worse)
+  const barPct = (d.v/scMax)*100;
+  const isMar = d.m==='Mar/26';
+  const isUp = d.m==='Jan/26'; // regression
+  document.getElementById('sc-bars').innerHTML += `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+    <div style="width:100%;background:${isMar?'#1A4A9E':isUp?'#C0392B':'#7BA8D8'};border-radius:3px 3px 0 0;height:${barPct}%;position:relative;">
+      <span style="position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;color:${isMar?'#1A4A9E':isUp?'#C0392B':'#555'};white-space:nowrap;">${d.v}</span>
+    </div>
+  </div>`;
+  document.getElementById('sc-months').innerHTML += `<div style="flex:1;text-align:center;font-size:9px;color:${isMar?'#1A4A9E':'#7080A0'};font-weight:${isMar?700:400};">${d.m}</div>`;
+});
+
+const orgData = [
+  {m:'Jul/25',v:10303},{m:'Ago/25',v:9063},{m:'Set/25',v:9239},
+  {m:'Out/25',v:9365},{m:'Nov/25',v:8666},{m:'Dez/25',v:6207},
+  {m:'Fev/26',v:7741},{m:'Mar/26',v:10318},
+];
+const orgMax = 11000;
+orgData.forEach(d => {
+  const barPct = (d.v/orgMax)*100;
+  const isMar = d.m==='Mar/26';
+  document.getElementById('org-bars').innerHTML += `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+    <div style="width:100%;background:${isMar?'#1A4A9E':'#7BA8D8'};border-radius:3px 3px 0 0;height:${barPct}%;position:relative;">
+      <span style="position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;color:${isMar?'#1A4A9E':'#555'};white-space:nowrap;">${(d.v/1000).toFixed(1)}k</span>
+    </div>
+  </div>`;
+  document.getElementById('org-months').innerHTML += `<div style="flex:1;text-align:center;font-size:9px;color:${isMar?'#1A4A9E':'#7080A0'};font-weight:${isMar?700:400};">${d.m}</div>`;
+});
+</script>
+</body>
+</html>
